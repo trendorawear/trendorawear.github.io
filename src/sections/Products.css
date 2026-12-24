@@ -1,0 +1,23 @@
+.products { height: calc(861 * var(--u)); background: #fff; }
+.products__num { position: absolute; left: calc(40 * var(--u)); top: calc(114.5 * var(--u)); } .products__t1 { position: absolute; left: calc(108 * var(--u)); top: calc(80 * var(--u)); white-space: nowrap; } .products__t2 { position: absolute; left: calc(56 * var(--u)); top: calc(193 * var(--u)); white-space: nowrap; }
+.products__copy { position: absolute; left: calc(1100 * var(--u)); top: calc(133 * var(--u)); width: calc(300 * var(--u)); color: var(--grey); }
+.products__pic { position: absolute; left: calc(40 * var(--u)); top: calc(342 * var(--u)); width: calc(544 * var(--u)); height: calc(439 * var(--u)); overflow: hidden; background: #f5f5f5; }
+.shot { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); z-index: 0; transition: clip-path .8s var(--out), z-index 0s .8s; } .shot.on { clip-path: inset(0); z-index: 2; transition: clip-path .8s var(--out), z-index 0s; } .shot:not(.on) { clip-path: inset(0); z-index: 1; }
+.shot img { position: absolute; scale: 1.12; transition: scale 1.2s var(--out); } .shot.on img { scale: 1; }
+.shot.on { animation: shot .8s var(--out); } @keyframes shot { from { clip-path: inset(100% 0 0 0) } to { clip-path: inset(0) } }
+.shot--a img { left: -14%; top: -42%; width: 180%; } .shot--b img { left: calc(-83 * var(--u)); top: calc(-18 * var(--u)); width: calc(710 * var(--u)); height: calc(474 * var(--u)); } .shot--c { background: var(--green); } .shot--c img { left: 4%; top: 8%; width: 104%; }
+.products__side { position: absolute; left: calc(616 * var(--u)); top: calc(342 * var(--u)); width: calc(784 * var(--u)); }
+.pills { display: flex; justify-content: space-between; margin-bottom: calc(67 * var(--u)); }
+.pill { height: calc(48 * var(--u)); padding: 0 calc(23 * var(--u)); border: 1px solid #000; border-radius: 100px; font-weight: 500; white-space: nowrap; transition: background .3s, color .3s; } .pill.on { background: #000; color: #fff; }
+.plus { width: calc(48 * var(--u)); height: calc(48 * var(--u)); border-radius: 50%; background: var(--green); display: grid; place-items: center; transition: rotate .5s var(--out), background .3s; } .plus svg { width: calc(24 * var(--u)); } .plus:active { scale: .9; }
+.rows li + li { border-top: 1px solid #c0c0c0; margin-top: calc(32 * var(--u)); padding-top: calc(31 * var(--u)); }
+.row { display: flex; align-items: center; gap: calc(32 * var(--u)); width: 100%; height: calc(64 * var(--u)); transition: padding .5s var(--out), opacity .3s; }
+.row__no { width: calc(23 * var(--u)); font: italic 500 calc(24 * var(--u))/1 'Roboto Condensed', sans-serif; color: #a1a1a1; } .row__name { font: 400 calc(64 * var(--u))/1 var(--head); letter-spacing: -.02em; margin-right: .02em; color: #c0c0c0; transition: color .3s; white-space: nowrap; } .row__price { color: #a1a1a1; transition: color .3s; }
+.row.on .row__name { color: #000; } .row:disabled { opacity: .3; }
+@media (hover: hover) { .pill:hover { background: #000; color: #fff; } .plus:hover { rotate: 90deg; background: var(--orange); } .row:not(:disabled):hover { padding-left: calc(16 * var(--u)); } .row:hover .row__price { color: var(--orange); } }
+@media (max-width: 900px), (max-aspect-ratio: 6/5) {
+  .products { height: auto; padding: calc(56 * var(--u)) calc(20 * var(--u)); } .products > * { position: relative !important; left: auto !important; top: auto !important; width: auto !important; white-space: normal !important; } .products__copy { margin: calc(20 * var(--u)) 0 calc(28 * var(--u)); } .products__pic { height: 80vw; }
+  .products__num { margin-bottom: calc(14 * var(--u)); }
+  .shot--b img { left: -15%; top: -4%; width: 131%; height: 108%; } .pills { margin: calc(20 * var(--u)) calc(-20 * var(--u)) calc(28 * var(--u)); padding: 0 calc(20 * var(--u)); overflow-x: auto; gap: calc(8 * var(--u)); scrollbar-width: none; } .pill { flex: none; font-size: calc(15 * var(--u)); } .plus { flex: none; }
+  .rows li + li { margin-top: calc(14 * var(--u)); padding-top: calc(14 * var(--u)); } .row { gap: calc(12 * var(--u)); } .row__name { font-size: calc(36 * var(--u)); } .row__no { font-size: calc(18 * var(--u)); } .row__price { margin-left: auto; font-size: calc(15 * var(--u)); }
+}

@@ -1,0 +1,7 @@
+.cta { height: calc(779 * var(--u)); overflow: hidden; background: #111; color: #fff; --mx: 0; --my: 0; }
+.cta__img { position: absolute; left: calc(-168 * var(--u)); top: calc(-172 * var(--u)); width: calc(1608 * var(--u)); height: calc(1072 * var(--u)); }
+.cta__img img { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .8s var(--out); } .cta__back { transform: translate(calc(var(--mx) * calc(10 * var(--u))), calc(var(--my) * calc(6 * var(--u)))) scale(1.02); } .cta__front { transform: translate(calc(var(--mx) * calc(-22 * var(--u))), calc(var(--my) * calc(-10 * var(--u)))) scale(1.02); }
+.cta__dim { position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
+.cta__title { position: absolute; left: calc(40 * var(--u)); top: calc(532 * var(--u)); width: calc(520 * var(--u)); line-height: 1.1; }
+.cta__side { position: absolute; left: calc(1075 * var(--u)); top: calc(55 * var(--u)); width: calc(300 * var(--u)); color: #ebebeb; } .cta__side .btn { margin-top: calc(24 * var(--u)); }
+@media (max-width: 900px), (max-aspect-ratio: 6/5) { .cta { height: 150vw; } .cta__img { left: -58vw; top: 0; width: 233vw; height: 156vw; } .cta__title { left: calc(20 * var(--u)); top: auto; bottom: calc(28 * var(--u)); width: calc(340 * var(--u)); font-size: calc(60 * var(--u)); line-height: 1; } .cta__side { left: calc(20 * var(--u)); top: calc(28 * var(--u)); width: calc(240 * var(--u)); } }

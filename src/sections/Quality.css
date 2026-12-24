@@ -1,0 +1,22 @@
+.quality { height: calc(1036 * var(--u)); background: var(--paper); overflow: hidden; }
+.quality__label { position: absolute; left: calc(40 * var(--u)); top: calc(89 * var(--u)); } .quality__title { position: absolute; left: calc(282 * var(--u)); top: calc(60 * var(--u)); font-size: calc(80 * var(--u)); white-space: nowrap; } .quality__num { position: absolute; left: calc(1370 * var(--u)); top: calc(90 * var(--u)); }
+.trio { position: absolute; left: calc(40 * var(--u)); top: calc(160 * var(--u)); width: calc(1360 * var(--u)); height: calc(636 * var(--u)); overflow: hidden; background: #fff; }
+[data-rv].trio { opacity: 1; transform: none; clip-path: inset(12% 14%); transition: clip-path 1.3s var(--out); } [data-rv].trio[data-in] { clip-path: inset(0); }
+.trio__img { position: absolute; left: 0; top: calc(-96 * var(--u)); width: calc(1360 * var(--u)); height: calc(907 * var(--u)); }
+.trio__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.trio__base { transition: filter .5s; } .is-lit .trio__base { filter: grayscale(1); }
+.trio__dim { position: absolute; inset: 0; background: rgb(0 0 0 / .32); transition: background .5s; } .is-lit .trio__dim { background: rgb(0 0 0 / .56); }
+.trio__cut { opacity: 0; transform-origin: 50% 60%; transition: opacity .45s, scale .8s var(--out); } .trio__cut.on { opacity: 1; scale: 1.035; }
+.trio__zone { position: absolute; top: 0; bottom: 0; } .trio__zone--0 { left: 0; width: 34%; } .trio__zone--1 { left: 34%; width: 35%; } .trio__zone--2 { left: 69%; width: 31%; }
+.trio__zone:focus-visible { outline-offset: -6px; }
+.trio__zone .ribbon { position: absolute; left: 50%; bottom: calc(40 * var(--u)); translate: -50% 30px; opacity: 0; transition: translate .5s var(--out), opacity .3s; font-size: max(14px, calc(18 * var(--u))); line-height: 1.4; } .trio__zone.on .ribbon { translate: -50% 0; opacity: 1; }
+.trio__copy, .trio__drop { position: absolute; top: calc(20 * var(--u)); line-height: 1.1; color: #fff; pointer-events: none; } .trio__copy { left: calc(20 * var(--u)); width: calc(376 * var(--u)); color: #ebebeb; } .trio__drop { right: calc(20 * var(--u)); }
+.quality__copy { position: absolute; left: calc(40 * var(--u)); top: calc(829 * var(--u)); width: calc(451 * var(--u)); } .quality__copy p { color: var(--grey); margin-bottom: calc(14 * var(--u)); }
+.quality__end { position: absolute; left: calc(1028 * var(--u)); top: calc(816 * var(--u)); width: calc(380 * var(--u)); font-size: calc(80 * var(--u)); }
+@media (max-width: 900px), (max-aspect-ratio: 6/5) {
+  .quality { height: auto; padding: calc(56 * var(--u)) calc(20 * var(--u)); } .quality__label, .quality__title, .quality__copy, .quality__end { position: relative; left: auto; top: auto; width: auto; white-space: normal; } .quality__title { margin: calc(24 * var(--u)) 0; font-size: calc(52 * var(--u)); } .quality__num { left: auto; right: calc(20 * var(--u)); top: calc(58 * var(--u)); }
+  .trio { position: relative; left: calc(-20 * var(--u)); top: 0; width: 100vw; height: 118vw; } .trio__img { width: 178vw; height: 118.7vw; left: -39vw; top: 0; }
+  .trio__zone--0 { width: 30%; } .trio__zone--1 { left: 30%; width: 44%; } .trio__zone--2 { left: 74%; width: 26%; } .trio__zone .ribbon { bottom: calc(20 * var(--u)); } .trio__zone--0 .ribbon { left: calc(12 * var(--u)); translate: 0 30px; } .trio__zone--0.on .ribbon { translate: 0 0; } .trio__zone--2 .ribbon { left: auto; right: calc(12 * var(--u)); translate: 0 30px; } .trio__zone--2.on .ribbon { translate: 0 0; }
+ .trio__copy { width: calc(210 * var(--u)); font-size: calc(14 * var(--u)); } .trio__drop { font-size: calc(14 * var(--u)); }
+  .quality__copy { margin: calc(24 * var(--u)) 0 calc(32 * var(--u)); } .quality__end { font-size: calc(52 * var(--u)); }
+}
