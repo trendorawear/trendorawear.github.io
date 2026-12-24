@@ -1,5 +1,5 @@
 import './About.css'
-import { Arrow, Rise } from '../lib/ui'
+import { Rise } from '../lib/ui'
 import { media, showLook } from '../lib/looks'
 import { scrollToId } from '../lib/motion'
 
@@ -22,7 +22,7 @@ export function About() {
       <div className="about__copy" data-rv>
         <h3>/ LATEST PROJECT 2025</h3>
         <p>We believe fashion is more than trends—it’s a language. Every piece we create is about freedom, individuality, and authenticity. Together, we celebrate differences and turn them into a shared culture</p>
-        <button className="link" onClick={() => scrollToId('quality')}>More About Us <Arrow /></button>
+        <button className="link" onClick={() => scrollToId('quality')}>More About Us</button>
       </div>
       <button className="card card--a" data-rv data-cursor="Shop" onClick={() => scrollToId('products')}>
         <span className="card__meta"><strong>IDENTITY LINE</strong><span className="card__row"><span>T-Shirt Drop</span><span>Feb 25, 2025</span></span></span>

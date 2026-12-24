@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import './Quality.css'
-import { Arrow, Rise, Tag } from '../lib/ui'
+import { Rise, Tag } from '../lib/ui'
 import { LOOKS, media, showLook } from '../lib/looks'
 import { Grid } from './Grid'
 
@@ -33,7 +33,7 @@ export function Quality() {
       </div>
       <div className="quality__copy" data-rv>
         <p>Inspired by the energy of modern culture, our latest collection blends functionality with statement design. Durable fabrics, refined silhouettes, and bold details for those who never stop moving.</p>
-        <button className="link link--m" onClick={() => showLook('hoodie')}>Shop the Collection <Arrow /></button>
+        <button className="link link--m" onClick={() => showLook('hoodie')}>Shop the Collection</button>
       </div>
       <Rise className="quality__end" as="p" text="FOR THOSE WHO MOVE FORWARD" />
     </section>

@@ -319,7 +319,7 @@ export function Hero() {
         {/* The Line */}
         <div className="ui" inert={!line}>
           <p className="label ui__label">The Line</p>
-          <p className="ui__hint">Scroll, drag or tap a model. Every look is shoppable.</p>
+          <p className="ui__hint">Scroll or drag to change the look.</p>
           <div className="toggle" role="group" aria-label="View">
             <button aria-pressed={!lineup} onClick={() => setLineup(false)}>Line</button>
             <button aria-pressed={lineup} onClick={() => { setOpen(false); setLineup(true) }}>Line-up</button>
@@ -330,13 +330,11 @@ export function Hero() {
             <Btn className="ui__shop" onClick={() => { setLineup(false); setOpen(!open) }}>{open ? 'Back to the line' : 'Shop the look'}</Btn>
           </div>
           <div className="dots">
-            <button className="dots__a" aria-label="Previous look" disabled={!active} onClick={() => goTo(active - 1)}>←</button>
             {LOOKS.map((l, i) => (
               <button key={l.id} className={`dot ${i === active ? 'on' : ''}`} aria-label={`Look ${i + 1}, ${l.name}`} aria-current={i === active} onClick={() => { setLineup(false); goTo(i) }}>
                 <img src={media(`look-${l.id}-blur.webp`)} alt="" />
               </button>
             ))}
-            <button className="dots__a" aria-label="Next look" disabled={active === COUNT - 1} onClick={() => goTo(active + 1)}>→</button>
           </div>
         </div>
         <LookPanel look={look} open={open} focus={focus} onFocus={setFocus} onClose={() => setOpen(false)} total={money(look.items.reduce((a, b) => a + b.price, 0))} />

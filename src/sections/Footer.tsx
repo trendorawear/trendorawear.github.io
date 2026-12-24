@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react'
 import './Footer.css'
-import { Arrow } from '../lib/ui'
 import { media } from '../lib/looks'
 
 export function Footer() {
@@ -21,7 +20,7 @@ export function Footer() {
         <p>Join our world. Get early access to drops, exclusive collabs, and stories.</p>
         <label>
           <input name="email" type="email" autoComplete="email" placeholder="Enter your email" aria-label="Email" aria-describedby="mail-msg" onChange={() => msg && setMsg('')} />
-          <button aria-label="Join"><Arrow /></button>
+          <button>Join</button>
         </label>
         <p id="mail-msg" className={`footer__msg ${ok ? 'ok' : ''}`} role="status">{msg}</p>
       </form>
@@ -31,8 +30,8 @@ export function Footer() {
       </div>
       <div className="footer__legal">
         <span>© 2025 Trendora — All Rights Reserved</span>
-        <a href="#footer">Privacy Policy <Arrow /></a>
-        <a href="#footer">Terms of Service <Arrow /></a>
+        <a href="#footer">Privacy Policy</a>
+        <a href="#footer">Terms of Service</a>
       </div>
     </footer>
   )

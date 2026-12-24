@@ -23,8 +23,6 @@ export function Btn({ children, onClick, className = '', type = 'button' }: { ch
   )
 }
 
-export const Arrow = () => <img className="arrow" src={media('arrow.svg')} alt="" />
-
 export const Tag = ({ children }: { children: ReactNode }) => <span className="ribbon">{children}</span>
 
 /** The ribbon that follows the pointer over anything carrying data-cursor="Label". */
