@@ -2,6 +2,8 @@
 
 Interactive fashion landing page. Vite, React and TypeScript.
 
+Live at https://trendorawear.github.io/
+
 ```bash
 npm install
 npm run dev
