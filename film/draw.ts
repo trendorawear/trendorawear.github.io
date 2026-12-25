@@ -130,7 +130,7 @@ function expose(t: number, n: number) {
     out.globalAlpha = 1 / (s + 1)
     out.drawImage(g.canvas, 0, 0)
   }
-  out.globalAlpha = 0.03
+  out.globalAlpha = 0.015
   out.globalCompositeOperation = 'overlay'
   const ox = (n * 197) % 512, oy = (n * 331) % 512
   for (let x = -ox; x < W; x += 512) for (let y = -oy; y < H; y += 512) out.drawImage(noise, x, y)

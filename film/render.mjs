@@ -11,7 +11,7 @@ import { join } from 'node:path'
 import { once } from 'node:events'
 import { createServer } from 'vite'
 
-const CUTS = { wide: [1920, 1080, 27], tall: [864, 1080, 27] }
+const CUTS = { wide: [1600, 900, 29], tall: [720, 900, 29] }
 const chrome = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 // DRAFT=folder writes quick third-size, 10 fps versions there and leaves public/media alone.
 const draft = process.env.DRAFT, FPS = draft ? 10 : 30
@@ -23,8 +23,8 @@ async function cut(name) {
   const [w, h, crf] = CUTS[name].map((v, i) => (draft && i < 2 ? v / 3 : v)), file = out(name, 'mp4')
   const enc = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${w}x${h}`, '-r', String(FPS), '-i', '-',
     '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-pix_fmt', 'yuv420p',
-    // A key frame every half second keeps scrubbing light.
-    '-g', '15', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] })
+    // A key frame every second keeps scrubbing light.
+    '-g', '30', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] })
   const encoded = once(enc, 'exit')
   let finish
   const drawn = new Promise((r) => { finish = r })

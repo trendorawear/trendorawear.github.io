@@ -63,7 +63,7 @@ export function Film() {
   useEffect(() => {
     const m = matchMedia(TALL), on = () => setTall(m.matches)
     m.addEventListener('change', on)
-    const far = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); far.disconnect() } }, { rootMargin: '100% 0px' })
+    const far = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); far.disconnect() } }, { rootMargin: '250% 0px' })
     const io = new IntersectionObserver(([e]) => { st.seen = e.isIntersecting; sync() }, { threshold: 0.35 })
     far.observe(root.current!); io.observe(video.current!)
     return () => { m.removeEventListener('change', on); far.disconnect(); io.disconnect() }
