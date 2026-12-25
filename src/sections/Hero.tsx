@@ -55,7 +55,8 @@ export function Hero() {
   const frame = useCallback((now: number) => {
     raf.current = 0
     if (!L.S) return // not measured yet
-    const dt = reduced() ? 9 : Math.min(0.05, (now - last.current) / 1000 || 0.016)
+    // A frame's own time can lie before the moment it was asked for. A negative step would push the look out of range.
+    const dt = reduced() ? 9 : clamp((now - last.current) / 1000, 0.004, 0.05)
     last.current = now
     const s = live.current, to = targets()
     const act = LOOKS[Math.round(to.p)]
