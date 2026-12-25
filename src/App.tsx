@@ -5,6 +5,7 @@ import { Hero } from './sections/Hero'
 import { About } from './sections/About'
 import { Quality } from './sections/Quality'
 import { Products } from './sections/Products'
+import { Film } from './sections/Film'
 import { Cta } from './sections/Cta'
 import { Footer } from './sections/Footer'
 
@@ -28,6 +29,7 @@ export function App() {
         <About />
         <Quality />
         <Products />
+        <Film />
         <Cta />
       </main>
       <Footer />

@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { media, money, type Look } from '../lib/looks'
 import { useBag } from '../lib/ui'
 
-type Props = { look: Look; open: boolean; focus: number | null; onFocus: (n: number | null) => void; onClose: () => void; total: string }
+type Props = { look: Look; open: boolean; focus: number | null; onFocus: (n: number | null) => void; onClose: () => void; total: string; /** Item to open first. */ start?: number | null }
 
 /** Keeps the crop inside the photo, so low items never show an empty strip. */
 const thumb = (look: Look, it: Look['items'][number]) => {
@@ -11,12 +11,13 @@ const thumb = (look: Look, it: Look['items'][number]) => {
   return { width: `${it.zoom * 105}%`, transform: `translate(${-it.focus[0] * 100}%, ${-y * 100}%)` }
 }
 
-export function LookPanel({ look, open, focus, onFocus, onClose, total }: Props) {
+export function LookPanel({ look, open, focus, onFocus, onClose, total, start = null }: Props) {
   const { add, count } = useBag()
   const [pick, setPick] = useState<number | null>(null)
   const [size, setSize] = useState<string | null>(null)
-  useEffect(() => { setPick(null); setSize(null) }, [look.id, open])
-  const choose = (n: number) => { setPick(pick === n ? null : n); setSize(look.items[n].sizes.length === 1 ? look.items[n].sizes[0] : null); onFocus(n) }
+  const only = (n: number) => (look.items[n].sizes.length === 1 ? look.items[n].sizes[0] : null)
+  useEffect(() => { const n = open ? start : null; setPick(n); setSize(n === null ? null : only(n)) }, [look.id, open, start])
+  const choose = (n: number) => { setPick(pick === n ? null : n); setSize(only(n)); onFocus(n) }
 
   return (
     <aside className={`panel ${open ? 'is-open' : ''}`} inert={!open} aria-label={`Shop look: ${look.name}`} onPointerDown={(e) => e.stopPropagation()}>
