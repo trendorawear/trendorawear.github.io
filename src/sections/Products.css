@@ -2,7 +2,8 @@
 .products__num { position: absolute; left: calc(40 * var(--u)); top: calc(114.5 * var(--u)); } .products__t1 { position: absolute; left: calc(108 * var(--u)); top: calc(80 * var(--u)); white-space: nowrap; } .products__t2 { position: absolute; left: calc(56 * var(--u)); top: calc(193 * var(--u)); white-space: nowrap; }
 .products__copy { position: absolute; left: calc(1100 * var(--u)); top: calc(133 * var(--u)); width: calc(300 * var(--u)); color: var(--grey); }
 .products__pic { position: absolute; left: calc(40 * var(--u)); top: calc(342 * var(--u)); width: calc(544 * var(--u)); height: calc(439 * var(--u)); overflow: hidden; background: #f5f5f5; }
-.shot { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); z-index: 0; transition: clip-path .8s var(--out), z-index 0s .8s; } .shot.on { clip-path: inset(0); z-index: 2; transition: clip-path .8s var(--out), z-index 0s; } .shot:not(.on) { clip-path: inset(0); z-index: 1; }
+/* The photo that leaves waits in the middle (z 1) while the new one wipes in over it, whichever row it came from. */
+.shot { position: absolute; inset: 0; z-index: 0; transition: z-index .8s steps(1, jump-both); } .shot.on { z-index: 2; transition: none; }
 .shot img { position: absolute; scale: 1.12; transition: scale 1.2s var(--out); } .shot.on img { scale: 1; }
 .shot.on { animation: shot .8s var(--out); } @keyframes shot { from { clip-path: inset(100% 0 0 0) } to { clip-path: inset(0) } }
 .shot--a img { left: -14%; top: -42%; width: 180%; } .shot--b img { left: calc(-83 * var(--u)); top: calc(-18 * var(--u)); width: calc(710 * var(--u)); height: calc(474 * var(--u)); } .shot--c { background: var(--green); } .shot--c img { left: 4%; top: 8%; width: 104%; }
